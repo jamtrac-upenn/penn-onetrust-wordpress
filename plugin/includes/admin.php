@@ -918,7 +918,7 @@ function handle_verify(): void {
 		$head = preg_match('/<head\b.*<\/head>/is', $html, $m) ? $m[0] : '';
 		if ($head !== '' && preg_match('/<script\b[^>]*>/i', $head, $tag)) {
 			$verdict['first_script'] = $tag[0];
-			$verdict['ok'] = stripos($tag[0], 'OtAutoBlock.js') !== FALSE;
+			$verdict['ok'] = stripos($tag[0], 'otSDKStub.js') !== FALSE;
 		}
 		else {
 			$verdict['note'] = 'No scripts found in the head; the OneTrust snippet may be missing.';
@@ -1162,10 +1162,10 @@ function render_settings_page(): void {
 	}
 	if (!empty($_GET['verified'])) {
 		if (!empty($verify['ok'])) {
-			echo '<div class="notice notice-success"><p>Verified: OtAutoBlock.js is the first script in the head of your home page.</p></div>';
+			echo '<div class="notice notice-success"><p>Verified: otSDKStub.js is the first script in the head of your home page.</p></div>';
 		}
 		else {
-			printf('<div class="notice notice-error"><p>%s</p></div>', esc_html(($verify['note'] ?? 'Another script loads before OtAutoBlock.js.') . ($verify['first_script'] ?? '') . ' — switch to manual mode and paste the snippet before all scripts in header.php, or remove hard-coded theme scripts.'));
+			printf('<div class="notice notice-error"><p>%s</p></div>', esc_html(($verify['note'] ?? 'Another script loads before otSDKStub.js.') . ($verify['first_script'] ?? '') . ' — switch to manual mode and paste the snippet before all scripts in header.php, or remove hard-coded theme scripts.'));
 		}
 	}
 	if ($options['domain_script'] === '') {
@@ -1175,8 +1175,7 @@ function render_settings_page(): void {
 	$form_url = wp_nonce_url(admin_url('admin-post.php?action=penn_onetrust_save_settings'), 'penn_onetrust_save_settings');
 	$verify_url = wp_nonce_url(admin_url('admin-post.php?action=penn_onetrust_verify'), 'penn_onetrust_verify');
 	$guid = $options['domain_script'] !== '' ? $options['domain_script'] : 'YOUR-DOMAIN-SCRIPT-ID';
-	$snippet = "<!-- OneTrust Cookies Consent Notice start for this site -->\n"
-		. '<script type="text/javascript" src="https://cdn.cookielaw.org/consent/' . $guid . '/OtAutoBlock.js"></script>' . "\n"
+	$snippet = "<!-- OneTrust Cookies Consent Notice start for this site -->\n"		
 		. '<script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" type="text/javascript" charset="UTF-8" data-domain-script="' . $guid . '"></script>' . "\n"
 		. '<script type="text/javascript">function OptanonWrapper() { }</script>' . "\n"
 		. '<!-- OneTrust Cookies Consent Notice end for this site -->';
@@ -1189,7 +1188,7 @@ function render_settings_page(): void {
 	echo '<label><input type="radio" name="penn_onetrust[script_injection]" value="plugin" ' . checked($options['script_injection'], 'plugin', FALSE) . $disabled('script_injection') . '> Inject with this plugin (recommended)</label><br>';
 	echo '<label><input type="radio" name="penn_onetrust[script_injection]" value="manual" ' . checked($options['script_injection'], 'manual', FALSE) . $disabled('script_injection') . '> Manual — I will paste the snippet into my theme</label>' . (network_option_is_locked('script_injection') ? $lockNote : '');
 	echo '<p><label><input type="checkbox" name="penn_onetrust[banner_injection_enabled]" value="1" ' . checked((bool) $options['banner_injection_enabled'], TRUE, FALSE) . '> ' . esc_html__('Enable OneTrust banner injection for this site', 'penn-onetrust') . '</label></p>';
-	echo '<p class="description"><strong>Ordering guarantee and its limits:</strong> OneTrust requires OtAutoBlock.js to be the first script in the head. The plugin hooks wp_head at the earliest priority, which beats every plugin- and WordPress-added script — but it cannot beat scripts hard-coded in your theme’s header.php above wp_head(). Use “Verify head order” after enabling, or manual mode with the snippet pasted at the very top of header.php for a hard guarantee.</p>';
+	echo '<p class="description"><strong>Ordering guarantee and its limits:</strong> OneTrust requires otSDKStub.js to be the first script in the head. The plugin hooks wp_head at the earliest priority, which beats every plugin- and WordPress-added script — but it cannot beat scripts hard-coded in your theme’s header.php above wp_head(). Use “Verify head order” after enabling, or manual mode with the snippet pasted at the very top of header.php for a hard guarantee.</p>';
 	echo '<p><a class="button" href="' . esc_url($verify_url) . '">Verify head order now</a></p>';
 	echo '<pre class="penn-onetrust-snippet">' . esc_html($snippet) . '</pre>';
 	echo '</td></tr>';

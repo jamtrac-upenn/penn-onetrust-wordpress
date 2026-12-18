@@ -59,7 +59,7 @@ The plugin's OneTrust markup is safe to page-cache: the OneTrust SDK reads each 
 
 The plugin automatically purges the current site's WP Rocket, LiteSpeed Cache, W3 Total Cache, or WP Super Cache page cache after those changes. Network settings changes purge each site's supported cache. For a host cache, CDN, or another cache plugin, connect its purge API to the `penn_onetrust_purge_page_cache` action and also clear its cache after plugin activation/deactivation.
 
-Do not combine, defer, delay, or move these scripts below another script: `OtAutoBlock.js` and `otSDKStub.js` from `cdn.cookielaw.org`. Those optimizations can prevent OneTrust auto-blocking from running first. Exclude both URLs from JavaScript optimization and purge the page/CDN cache after changing that rule.
+Do not combine, defer, delay, or move these scripts below another script: `otSDKStub.js` from `cdn.cookielaw.org`. Those optimizations can prevent OneTrust auto-blocking from running first. Exclude both URLs from JavaScript optimization and purge the page/CDN cache after changing that rule.
 
 == Embed parser compatibility ==
 
